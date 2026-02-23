@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPJ Group of Institutions | Excellence in Education</title>
+    
+    <!-- Tailwind CSS for rapid, modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins and Roboto Slab -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        // ====================================================================
+        //  USER CONFIGURATION SECTION (YAHAN APNE IMAGE LINKS UPDATE KAREIN)
+        // ====================================================================
+        
+        const websiteContent = {
+            // 1. Logo URL (Navbar aur Footer ke liye)
+            logo: "https://iili.io/qdSaO8B.png", 
+
+            // 2. Hero Section Video URL (Replace this with your video link)
+            heroVideoUrl: "https://d1irtyz3bcpn9m.cloudfront.net/4april-cpj.mp4",
+
+            // 3. Ecosystem Section Image (Right side image)
+            ecosystemImage: "https://i.postimg.cc/Hkxvz91y/Gemini-Generated-Image-nbm4denbm4denbm4.png"
+        };
+
+        // ====================================================================
+        //  END CONFIGURATION
+        // ====================================================================
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        slab: ['"Bespoke Slab"', '"Roboto Slab"', 'serif'],
+                    },
+                    colors: {
+                        cpj: {
+                            primary: '#014c88',
+                            primaryDark: '#013a68',
+                            gold: '#fbbf24',
+                            light: '#f0f9ff',
+                            gray: '#64748b'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                        'glow': '0 0 20px rgba(251, 191, 36, 0.3)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Bespoke Slab', 'Roboto Slab', serif;
+        }
+        h1, h2, h3, h4, h5, h6, .btn, nav {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background-color: #014c88;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 20%);
+        }
+        .pattern-grid {
+            background-image: linear-gradient(rgba(1, 76, 136, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(1, 76, 136, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .program-chip {
+            transition: all 0.2s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        .program-chip:hover {
+            transform: translateY(-2px);
+            background-color: #014c88;
+            color: white;
+            border-color: #014c88;
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="text-slate-700 antialiased font-slab">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-50 bg-white shadow-sm border-b border-slate-100 font-sans">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    
+                    <!-- Dynamic Logo (No Text) -->
+                    <img id="nav-logo" src="" alt="Logo" class="h-14 w-auto object-contain">
+                    
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-slate-600 hover:text-cpj-primary font-semibold transition duration-200">About</a>
+                    <a href="#institutes" class="text-slate-600 hover:text-cpj-primary font-semibold transition duration-200">Institutes</a>
+                    <a href="#philosophy" class="text-slate-600 hover:text-cpj-primary font-semibold transition duration-200">Philosophy</a>
+                </div>
+                <div class="hidden md:block">
+                    <a href="#institutes" class="px-5 py-2.5 bg-cpj-primary text-white font-semibold rounded-full shadow-lg shadow-blue-500/30 hover:bg-cpj-primaryDark transition duration-200">
+                        Explore Courses
+                    </a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-3 shadow-lg">
+             <a href="#about" class="block text-slate-600 font-semibold py-2">About</a>
+             <a href="#institutes" class="block text-slate-600 font-semibold py-2">Institutes</a>
+             <a href="#philosophy" class="block text-slate-600 font-semibold py-2">Philosophy</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="relative pt-32 pb-24 lg:pt-48 lg:pb-32 overflow-hidden hero-bg text-white">
+        <!-- Abstract Decoration -->
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#FFFFFF" d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.6,-46.6C91.4,-34.1,98.1,-19.2,95.8,-5.3C93.5,8.6,82.2,21.5,70.9,32C59.5,42.4,48.1,50.4,36.3,57.1C24.5,63.8,12.2,69.2,-1.3,71.4C-14.8,73.6,-29.6,72.6,-42.7,66.3C-55.8,60,-67.2,48.4,-75.5,34.5C-83.8,20.6,-89,4.4,-86.3,-10.4C-83.6,-25.2,-73,-38.6,-60.8,-46.8C-48.6,-55,-34.8,-58,-21.8,-65.8C-8.8,-73.6,3.4,-86.2,16.8,-88.2C30.2,-90.2,44.8,-81.6,44.7,-76.4Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                
+                <!-- Left Content -->
+                <div class="text-left z-10">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-blue-400/20 border border-blue-400/30 text-blue-100 font-sans font-semibold text-sm mb-6 reveal">
+                        Empowering Future Leaders
+                    </span>
+                    <h1 class="font-sans text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-tight reveal">
+                        About CPJ Group of <br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-white">Institutions</span>
+                    </h1>
+                    
+                    <p class="mt-4 text-lg text-blue-100 leading-relaxed reveal max-w-2xl text-justify">
+                        CPJ Group of Institutions is a reputed educational group committed to delivering quality higher
+                        and professional education through academic excellence, innovation, and value-based learning.
+                    </p>
+        
+                    <div class="mt-8 flex justify-start gap-4 reveal font-sans">
+                        <a href="#institutes" class="bg-white text-cpj-primary px-8 py-3 rounded-full font-bold hover:bg-blue-50 transition shadow-lg">
+                            View Programs
+                        </a>
+                        <a href="#philosophy" class="px-8 py-3 rounded-full font-bold border border-white/30 hover:bg-white/10 transition text-white">
+                            Our Philosophy
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Single Video Container -->
+                <div class="relative hidden lg:block h-[500px] w-full reveal">
+                    <!-- Glow Effect Backdrop -->
+                    <div class="absolute inset-0 bg-cpj-gold/20 rounded-3xl blur-2xl transform translate-x-4 translate-y-4"></div>
+                    
+                    <!-- Main Video Wrapper -->
+                    <div class="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 animate-float">
+                        <!-- Video Element -->
+                        <video id="hero-video" class="w-full h-full object-cover" autoplay muted loop playsinline>
+                            <source src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        
+                        <!-- Overlay Gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-cpj-primary/30 to-transparent mix-blend-multiply"></div>
+                    </div>
+
+                    <!-- Decorative Elements -->
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-cpj-gold rounded-full opacity-20 blur-xl animate-pulse"></div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-blue-400 rounded-full opacity-20 blur-xl animate-pulse delay-75"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- New Overview Section -->
+    <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Content (Left Aligned) -->
+                <div class="text-left reveal">
+                     <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 text-cpj-primary mb-6 shadow-sm">
+                        <i data-lucide="layers" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="font-sans text-3xl md:text-4xl font-bold text-slate-900 mb-6">Our Educational Ecosystem</h2>
+                    <div class="w-20 h-1.5 bg-cpj-primary mb-8 rounded-full"></div>
+                    
+                    <div class="space-y-6 text-lg text-slate-600 leading-relaxed font-slab text-justify">
+                        <p>
+                            The Group comprises two constituent institutes <strong>CPJ College of Higher Studies & School of Law</strong> and <strong>CPJ Institute of Management & Technology (CPJIMT)</strong>. Both institutes offer a diverse range of undergraduate and postgraduate programmes designed to meet contemporary academic standards and professional requirements.
+                        </p>
+                        <p>
+                            The institutions emphasize a student-centric and outcome-based academic approach, integrating theoretical knowledge with practical exposure, industry interaction, and continuous mentoring to prepare students for successful professional careers.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8">
+                         <a href="#institutes" class="inline-flex items-center font-sans font-bold text-cpj-primary hover:text-cpj-primaryDark transition group">
+                            Explore Our Institutes
+                            <i data-lucide="arrow-right" class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Image Container -->
+                <div class="relative h-[450px] w-full rounded-2xl overflow-hidden shadow-2xl reveal">
+                     <!-- Dynamic Ecosystem Image -->
+                     <!-- place your image here -->
+                     <img id="ecosystem-img" src="" alt="Educational Ecosystem" class="w-full h-full object-cover transform hover:scale-105 transition duration-700">
+                     
+                     <!-- Overlay for Depth -->
+                     <div class="absolute inset-0 bg-gradient-to-t from-cpj-primary/40 to-transparent"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Constituent Institutes Section -->
+    <section id="institutes" class="py-24 bg-slate-50 relative pattern-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-sans text-3xl md:text-4xl font-bold text-slate-900">Constituent Institutes & Programmes</h2>
+                <div class="w-20 h-1.5 bg-cpj-primary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                
+                <!-- Institute 1: CPJ College of Higher Studies -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft feature-card reveal">
+                    <div class="h-2 bg-gradient-to-r from-cpj-primary to-blue-400"></div>
+                    <div class="p-8 md:p-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="p-3 bg-blue-50 rounded-xl">
+                                <i data-lucide="landmark" class="w-8 h-8 text-cpj-primary"></i>
+                            </div>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-md uppercase tracking-wide font-sans">GGSIPU Affiliated</span>
+                        </div>
+                        
+                        <h3 class="font-sans text-2xl font-bold text-slate-900 mb-4">CPJ College of Higher Studies & School of Law</h3>
+                        
+                        <p class="text-slate-600 mb-8 leading-relaxed text-sm text-justify">
+                            CPJ College of Higher Studies & School of Law offers undergraduate and postgraduate
+                            programmes in the fields of Management, Commerce, Computer Applications, and Law. The
+                            programmes are affiliated to Guru Gobind Singh Indraprastha University (GGSIPU), Delhi, and
+                            follow a curriculum that balances academic rigor with practical learning.
+                        </p>
+
+                        <div class="mb-8">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 font-sans">Programmes Offered</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">BBA</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">BBA (CAM)</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">BCA</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">B.Com (Hons.)</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">B.A. LL.B (Hons.)</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">BBA LL.B (Hons.)</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">LL.B</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">LL.M</span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 bg-blue-50/50 rounded-xl border border-blue-100">
+                            <div class="flex gap-3">
+                                <i data-lucide="zap" class="w-5 h-5 text-cpj-primary flex-shrink-0 mt-0.5"></i>
+                                <p class="text-sm text-slate-600 text-justify">
+                                    Strong emphasis on experiential learning through moot courts, internships,
+                                    case studies, legal aid activities, workshops, and seminars.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Institute 2: CPJIMT -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft feature-card reveal">
+                    <div class="h-2 bg-gradient-to-r from-cpj-gold to-orange-400"></div>
+                    <div class="p-8 md:p-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="p-3 bg-amber-50 rounded-xl">
+                                <i data-lucide="briefcase" class="w-8 h-8 text-cpj-gold"></i>
+                            </div>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-md uppercase tracking-wide font-sans">NAAC 'A' Grade</span>
+                        </div>
+                        
+                        <h3 class="font-sans text-2xl font-bold text-slate-900 mb-4">CPJ Institute of Management & Technology (CPJIMT)</h3>
+                        
+                        <p class="text-slate-600 mb-8 leading-relaxed text-sm text-justify">
+                            CPJ Institute of Management & Technology (CPJIMT) offers a wide spectrum of undergraduate
+                            and postgraduate programmes in Management, Technology, and Law with NAAC 'A' Grade
+                            Government University and approved by the University Grants Commission (UGC).
+                        </p>
+
+                        <div class="mb-8">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 font-sans">Programmes Offered</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">BBA</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">BCA</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">B.Tech</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">B.A. LL.B (Hons.)</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">BBA LL.B (Hons.)</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">LL.B</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">LL.M</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">MBA</span>
+                                <span class="program-chip px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg text-sm cursor-default">MCA</span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 bg-amber-50/50 rounded-xl border border-amber-100">
+                            <div class="flex gap-3">
+                                <i data-lucide="users" class="w-5 h-5 text-cpj-gold flex-shrink-0 mt-0.5"></i>
+                                <p class="text-sm text-slate-600 text-justify">
+                                    Focuses on industry-oriented education, hands-on training, project-based learning, and
+                                    skill development for leadership roles.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Philosophy Section -->
+    <section id="philosophy" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Column: Title & Intro -->
+                <div class="lg:col-span-4 lg:sticky lg:top-24 reveal">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-cpj-primary text-white mb-6 shadow-lg shadow-blue-900/20">
+                        <i data-lucide="book-open" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="font-sans text-4xl font-bold text-slate-900 mb-4">Academic Philosophy</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed text-justify">The CPJ Group of Institutions believes in holistic development by integrating core values into every aspect of education.</p>
+                </div>
+
+                <!-- Right Column: The List -->
+                <div class="lg:col-span-8 space-y-4">
+                    
+                    <div class="group flex items-start p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-cpj-primary/30 transition duration-300 reveal">
+                        <div class="flex-shrink-0 mr-5 mt-1">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 text-cpj-primary flex items-center justify-center group-hover:bg-cpj-primary group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-1 group-hover:text-cpj-primary transition-colors font-sans">Outcome-Based Education</h4>
+                            <p class="text-slate-600 text-justify">Delivering outcome-based and skill-oriented education to ensure measurable success.</p>
+                        </div>
+                    </div>
+
+                    <div class="group flex items-start p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-cpj-primary/30 transition duration-300 reveal">
+                        <div class="flex-shrink-0 mr-5 mt-1">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 text-cpj-primary flex items-center justify-center group-hover:bg-cpj-primary group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="briefcase" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-1 group-hover:text-cpj-primary transition-colors font-sans">Practical Integration</h4>
+                            <p class="text-slate-600 text-justify">Integrating academics with practical exposure and industry interaction.</p>
+                        </div>
+                    </div>
+
+                    <div class="group flex items-start p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-cpj-primary/30 transition duration-300 reveal">
+                        <div class="flex-shrink-0 mr-5 mt-1">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 text-cpj-primary flex items-center justify-center group-hover:bg-cpj-primary group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-1 group-hover:text-cpj-primary transition-colors font-sans">Innovation & Research</h4>
+                            <p class="text-slate-600 text-justify">Encouraging critical thinking, innovation, and research in all disciplines.</p>
+                        </div>
+                    </div>
+
+                    <div class="group flex items-start p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-cpj-primary/30 transition duration-300 reveal">
+                        <div class="flex-shrink-0 mr-5 mt-1">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 text-cpj-primary flex items-center justify-center group-hover:bg-cpj-primary group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-1 group-hover:text-cpj-primary transition-colors font-sans">Mentoring & Guidance</h4>
+                            <p class="text-slate-600 text-justify">Providing continuous academic mentoring and career guidance for student success.</p>
+                        </div>
+                    </div>
+
+                    <div class="group flex items-start p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-cpj-primary/30 transition duration-300 reveal">
+                        <div class="flex-shrink-0 mr-5 mt-1">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 text-cpj-primary flex items-center justify-center group-hover:bg-cpj-primary group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="heart" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-1 group-hover:text-cpj-primary transition-colors font-sans">Ethics & Responsibility</h4>
+                            <p class="text-slate-600 text-justify">Instilling ethical values and social responsibility in future leaders.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cpj-primary text-blue-100 py-16 font-sans">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-4 mb-6">
+                        
+                        <!-- Dynamic Logo in Footer (No Text) -->
+                        <img id="footer-logo" src="" alt="Logo" class="h-14 w-auto object-contain">
+                        
+                    </div>
+                    <p class="text-sm opacity-80 leading-relaxed mb-6 font-slab text-justify">
+                        Committed to delivering quality higher and professional education through academic excellence.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-cpj-primary transition duration-300">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-cpj-primary transition duration-300">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-cpj-primary transition duration-300">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-2 flex flex-col md:flex-row justify-end gap-12">
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                        <ul class="space-y-2 text-sm font-slab">
+                            <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                            <li><a href="#institutes" class="hover:text-white transition">Institutes</a></li>
+                            <li><a href="#philosophy" class="hover:text-white transition">Academic Philosophy</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Contact</h4>
+                        <ul class="space-y-2 text-sm font-slab">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 mt-1 opacity-70"></i>
+                                <span>Delhi, India</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="mail" class="w-4 h-4 opacity-70"></i>
+                                <a href="mailto:info@cpj.edu.in" class="hover:text-white transition">info@cpj.edu.in</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm opacity-60 font-slab">
+                <p>&copy; 2026 CPJ Group of Institutions. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for Interactivity and Config Loading -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Apply Configuration: URLs ko sahi jagah set karna
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup Logo (Navbar & Footer)
+            if (websiteContent.logo) {
+                const navLogo = document.getElementById('nav-logo');
+                const footerLogo = document.getElementById('footer-logo');
+                if (navLogo) navLogo.src = websiteContent.logo;
+                if (footerLogo) footerLogo.src = websiteContent.logo;
+            }
+
+            // Setup Hero Video - BINDING TO VIDEO ELEMENT
+            if (websiteContent.heroVideoUrl) {
+                const heroVideo = document.getElementById('hero-video');
+                if (heroVideo) {
+                    heroVideo.src = websiteContent.heroVideoUrl;
+                    heroVideo.load(); // Ensures the video loads the new source
+                }
+            }
+            
+            // Setup Ecosystem Image
+            if (websiteContent.ecosystemImage) {
+                const ecoImg = document.getElementById('ecosystem-img');
+                if (ecoImg) ecoImg.src = websiteContent.ecosystemImage;
+            }
+
+            // 2. Animation Logic (Scroll Reveal)
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+
+            // Mobile Menu Toggle logic
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
